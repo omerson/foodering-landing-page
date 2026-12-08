@@ -100,7 +100,7 @@ We share information only with:
   - photos are stored at long, random web addresses: someone who has such an address (for example because another user passed it on) can open the photo without an account.
 - **Service providers** acting on our behalf, including:
   - **Supabase** (Supabase, Inc.) — sign-in, database, storage of photos and videos, live updates, and server functions. The database and its backups are stored in the EU (Frankfurt, Germany); see Section 6.
-  - **Brevo** — sends the codes for signing up and for resetting your password.
+  - **Brevo** (Brevo SAS, France) — sends the codes for signing up and for resetting your password. Brevo stores its data in the EU (France and Belgium); see Section 6.
   - **Apple** and **Google** — for app distribution and crash reports provided by their platforms.
 - **Identity providers** you choose to sign in with (Facebook, Google, Apple), to verify your identity.
 - **Legal and safety authorities** when we believe in good faith that disclosure is required by law, or necessary to protect the rights, property, or safety of Grokering, our users, or others.
@@ -111,7 +111,7 @@ In the event of a merger, acquisition, or sale of assets, your information may b
 
 ## 6. International data transfers
 
-Our database and its backups are stored by Supabase in the European Union (Frankfurt, Germany). If you access the App from outside the EU, your information will be transferred to the EU. Files, logs, and other service data may be processed in other countries, and photos are delivered through a worldwide content delivery network, which can keep a copy of a photo for a short time on a server near the person viewing it. Where personal data is transferred outside the EU/EEA, our service providers rely on the European Commission's Standard Contractual Clauses. For Apple and Google (app delivery) we rely on the safeguards offered by those providers, including Standard Contractual Clauses where applicable.
+Our database and its backups are stored by Supabase in the European Union (Frankfurt, Germany). If you access the App from outside the EU, your information will be transferred to the EU. Files, logs, and other service data may be processed in other countries, and photos are delivered through a worldwide content delivery network, which can keep a copy of a photo for a short time on a server near the person viewing it. The mails with your codes are sent by Brevo from servers in France and Belgium; some of Brevo's own providers and group companies, for example for support and maintenance, may reach that data from outside the EU. Where personal data is transferred outside the EU/EEA, our service providers rely on the European Commission's Standard Contractual Clauses or, for the United States, the EU-US Data Privacy Framework. For Apple and Google (app delivery) we rely on the safeguards offered by those providers, including Standard Contractual Clauses where applicable.
 
 ---
 

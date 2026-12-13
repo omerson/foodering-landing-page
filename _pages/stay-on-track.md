@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Stay on Track
+include_in_footer: false
 ---
 
 # Stay on Track

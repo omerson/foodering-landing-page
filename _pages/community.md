@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Community
+include_in_footer: false
 ---
 
 # Community

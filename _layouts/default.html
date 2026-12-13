@@ -37,6 +37,9 @@
                             <p class="appPrice">{{ site.app_price }}</p>
                         </div>
                         <div class="appDescriptionContainer">
+                            {% if site.app_tagline %}
+                                <p class="appTagline">{{ site.app_tagline }}</p>
+                            {% endif %}
                             <p class ="appDescription">
                                 {{ site.app_description }}
                             </p>

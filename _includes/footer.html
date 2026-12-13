@@ -5,8 +5,8 @@
 	<div class="footerIcons">
 
 		{% if site.linkedin_username %}
-			<a href="https://linkedin.com/in/{{ site.linkedin_username }}">
-				<span class="fa-stack fa-1x">
+			<a href="https://linkedin.com/in/{{ site.linkedin_username }}" aria-label="LinkedIn">
+				<span class="fa-stack fa-1x" aria-hidden="true">
 					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
 					<i class="socialIconTop fab fa-linkedin fa-stack-1x"></i>
 				</span>
@@ -14,8 +14,8 @@
 		{% endif %}
 
 		{% if site.linkedin_company %}
-			<a href="https://linkedin.com/company/{{ site.linkedin_company }}">
-				<span class="fa-stack fa-1x">
+			<a href="https://linkedin.com/company/{{ site.linkedin_company }}" aria-label="LinkedIn">
+				<span class="fa-stack fa-1x" aria-hidden="true">
 					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
 					<i class="socialIconTop fab fa-linkedin fa-stack-1x"></i>
 				</span>
@@ -23,8 +23,8 @@
 		{% endif %}
 
 		{% if site.facebook_username %}
-			<a href="https://facebook.com/{{ site.facebook_username }}">
-				<span class="fa-stack fa-1x">
+			<a href="https://facebook.com/{{ site.facebook_username }}" aria-label="Facebook">
+				<span class="fa-stack fa-1x" aria-hidden="true">
 					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
 					<i class="socialIconTop fab fa-facebook fa-stack-1x"></i>
 				</span>
@@ -32,17 +32,17 @@
 		{% endif %}
 
 		{% if site.twitter_username %}
-			<a href="https://twitter.com/{{ site.twitter_username }}">
-				<span class="fa-stack fa-1x">
+			<a href="https://x.com/{{ site.twitter_username }}" aria-label="X">
+				<span class="fa-stack fa-1x" aria-hidden="true">
 					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
-					<i class="socialIconTop fab fa-twitter fa-stack-1x"></i>
+					<i class="socialIconTop fab fa-x-twitter fa-stack-1x"></i>
 				</span>
 			</a>
 		{% endif %}
 
 		{% if site.instagram_username %}
-			<a href="https://instagram.com/{{ site.instagram_username }}">
-				<span class="fa-stack fa-1x">
+			<a href="https://instagram.com/{{ site.instagram_username }}" aria-label="Instagram">
+				<span class="fa-stack fa-1x" aria-hidden="true">
 					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
 					<i class="socialIconTop fab fa-instagram fa-stack-1x"></i>
 				</span>
@@ -50,8 +50,8 @@
 		{% endif %}
 
 		{% if site.mastodon_link %}
-			<a rel="me" href="{{ site.mastodon_link }}">
-				<span class="fa-stack fa-1x">
+			<a rel="me" href="{{ site.mastodon_link }}" aria-label="Mastodon">
+				<span class="fa-stack fa-1x" aria-hidden="true">
 					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
 					<i class="socialIconTop fab fa-mastodon fa-stack-1x"></i>
 				</span>
@@ -59,8 +59,8 @@
 		{% endif %}
 
 		{% if site.github_username %}
-			<a href="https://github.com/{{ site.github_username }}">
-				<span class="fa-stack fa-1x">
+			<a href="https://github.com/{{ site.github_username }}" aria-label="GitHub">
+				<span class="fa-stack fa-1x" aria-hidden="true">
 					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
 					<i class="socialIconTop fab fa-github fa-stack-1x"></i>
 				</span>
@@ -68,8 +68,8 @@
 		{% endif %}
 
 		{% if site.email_address %}
-			<a href="mailto:{{ site.email_address }}">
-				<span class="fa-stack fa-1x">
+			<a href="mailto:{{ site.email_address }}" aria-label="Email">
+				<span class="fa-stack fa-1x" aria-hidden="true">
 					<i class="socialIconBack fas fa-circle fa-stack-2x"></i>
 					<i class="socialIconTop fas fa-envelope fa-stack-1x"></i>
 				</span>
@@ -83,9 +83,9 @@
 				<a href="{{ page.url | relative_url }}" target="_self">{{ page.title }}</a>
 			{% endunless %}
 		{% endfor %}
-		<a href="/legal/privacy-policy" target="_self">Privacy Policy</a>
-		<a href="/legal/terms-of-use" target="_self">Terms of Use</a>
-		<a href="/legal/delete-account" target="_self">Delete your account</a>
+		<a href="{{ '/legal/privacy-policy' | relative_url }}" target="_self">Privacy Policy</a>
+		<a href="{{ '/legal/terms-of-use' | relative_url }}" target="_self">Terms of Use</a>
+		<a href="{{ '/legal/delete-account' | relative_url }}" target="_self">Delete your account</a>
 		{% if site.presskit_download_link %}
 			<a href="{{ site.presskit_download_link }}">Press Kit</a>
 		{% endif %}

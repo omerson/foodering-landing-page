@@ -5,5 +5,5 @@ include_in_footer: false
 ---
 
 # Simple and Sustainable
-No Calories counting, macro tracking, and food weighing.
+No calorie counting, macro tracking or food weighing.
 <br>

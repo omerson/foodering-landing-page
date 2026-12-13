@@ -284,6 +284,10 @@ nav > ul li a:active {
 	color: $app-title-color;
 }
 
+.appPrice:empty {
+	display: none;
+}
+
 .appPrice {
 	color: $app-price-color;
 	font-weight: normal;
@@ -323,6 +327,14 @@ nav > ul li a:active {
 
 .appDescription {
 	color: $app-description-color;
+}
+
+@media only screen and (max-width: 768px) {
+
+	.appDescriptionContainer {
+		font-size: 2rem;
+	}
+
 }
 
 @media only screen and (max-width: 992px) {
@@ -372,6 +384,15 @@ nav > ul li a:active {
 
 .appStore {
 	height: 75px;
+}
+
+.comingSoon {				// Stands in for the App Store button until the app is public
+	display: inline-block;
+	padding: 26px 28px;
+	border-radius: 12px;
+	background-color: #000;
+	color: #fff;
+	font-weight: bold;
 }
 
 
@@ -611,6 +632,7 @@ footer {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
+	padding-top: 70px;
 }
 
 .footerText {
@@ -619,7 +641,6 @@ footer {
 	line-height: 1.5;
 	width: 100%;
 	text-align: center;
-	padding-top: 70px;
 	padding-bottom: 70px;
 }
 
@@ -671,7 +692,6 @@ footer {
 		line-height: 1.5;
 		width: 100%;
 		text-align: center;
-		padding-top: 54px;
 		padding-bottom: 61px;
 	}
 	

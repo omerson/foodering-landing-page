@@ -1,71 +1,41 @@
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
-
 {% if site.ios_app_id %}
-
 <script>
+// Fills in what _config.yml leaves empty with the app's data from the App Store.
+// Until the app is public Apple's lookup finds nothing, and the page keeps saying "Coming soon".
+(function () {
 
-$(function() {
+    function each(selector, change) {
+        document.querySelectorAll(selector).forEach(change);
+    }
 
-    var apiURL = "https://itunes.apple.com/lookup?id={{ site.ios_app_id }}&country={{ site.ios_app_country }}&callback=?";
+    function setText(selector, value) {
+        each(selector, function (element) {
+            if (value && !element.textContent.trim()) element.textContent = value;
+        });
+    }
 
-    $.getJSON(apiURL, function(json) {
+    function setAttribute(selector, name, value) {
+        each(selector, function (element) {
+            if (value && !element.getAttribute(name)) element.setAttribute(name, value);
+        });
+    }
 
-        if (json.results && json.results.length) {
+    fetch("https://itunes.apple.com/lookup?id={{ site.ios_app_id }}&country={{ site.ios_app_country }}")
+        .then(function (response) { return response.json(); })
+        .then(function (json) {
+            var app = json.results && json.results[0];
+            if (!app) return;
 
-            console.info("Image strings loaded from Apple API.");
-            var appInfo = json.results[0];
+            setText(".pageTitle, .appName, .headerName", app.trackName);
+            setText(".appPrice", app.formattedPrice);
+            setAttribute('link[rel="icon"], link[rel="apple-touch-icon"]', "href", app.artworkUrl512);
+            setAttribute(".appIconLarge, .headerIcon", "src", app.artworkUrl512);
 
-            // Set favicon
-            $('link[rel="shortcut icon"]').attr("href", appInfo.artworkUrl512);
-
-            // Set page title using the iOS app ID if it is not set manually in _config.yml
-            var $pageTitle = $(".pageTitle");
-            if ($.trim($($pageTitle).text()).length == 0) {
-                $($pageTitle).html(appInfo.trackName);
-            }
-
-            // Set large app icon using the iOS app ID if it is not set manually in _config.yml
-            var $appIconLarge = $(".appIconLarge");
-            if (!$appIconLarge.attr('src')) {
-                $($appIconLarge).attr("src", appInfo.artworkUrl512);
-            }
-
-            // Set header app icon using the iOS app ID if it is not set manually in _config.yml
-            var $appIconHeader = $(".headerIcon");
-            if (!$appIconHeader.attr('src')) {
-                $($appIconHeader).attr("src", appInfo.artworkUrl512);
-            }
-
-            // Set app name using the iOS app ID if it is not set manually in _config.yml
-            var $appName = $(".appName");
-            if ($.trim($($appName).text()).length == 0) {
-                $($appName).html(appInfo.trackName);
-            }
-
-            // Set the name displayed in the header if it is not set manually in _config.yml
-            var $headerName = $(".headerName");
-            if ($.trim($($headerName).text()).length == 0) {
-                $($headerName).html(appInfo.trackName);
-            }
-
-            // Set price using the iOS app ID if it is not set manually in _config.yml
-            var $appPrice = $(".appPrice");
-            if ($.trim($($appPrice).text()).length == 0) {
-                $($appPrice).html(appInfo.formattedPrice);
-            }
-
-            // Set App Store link using the iOS app ID if it is not set manually in _config.yml
-            var $appStoreLink = $(".appStoreLink");
-            if ($.trim($appStoreLink.attr('href')).length == 0) {
-                $($appStoreLink).attr("href", appInfo.trackViewUrl);
-            }
-
-            console.info(appInfo);
-
-        }
-    });  
-});
-
+            setAttribute(".appStoreLink", "href", app.trackViewUrl);
+            each(".appStoreLink", function (element) { element.classList.remove("hidden"); });
+            each(".comingSoon", function (element) { element.classList.add("hidden"); });
+        })
+        .catch(function (error) { console.warn("App Store lookup failed:", error); });
+})();
 </script>
-
 {% endif %}

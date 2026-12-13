@@ -5,5 +5,5 @@ include_in_footer: false
 ---
 
 # Community
-Group like-minded people to eat together virtually, support, and hold each other accountable.
+Like-minded people eat together virtually, support each other and hold each other accountable.
 <br>
